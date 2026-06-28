@@ -1,0 +1,72 @@
+name: LAura
+options:
+  bundleIdPrefix: com.jac
+  developmentLanguage: fr
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    # Swift 5 language mode — keeps the AVAudioEngine real-time render code and the
+    # Vision capture delegate free of strict-concurrency churn while Observation still
+    # builds cleanly. Matches the Atelier native audio stack (L'Archet, Le Ferblantier).
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 9WZ66DZ69J
+    CODE_SIGN_STYLE: Automatic
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  LAura:
+    type: application
+    platform: iOS
+    sources:
+      - path: LAura
+    info:
+      path: LAura/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: L'Aura
+        CFBundleName: LAura
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSHumanReadableCopyright: "© 2026 Jacques Gautreau"
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr, en]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # The instrument wants the whole glass; portrait reads the hand best, but the
+        # touch fallback and canvas work in every orientation.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: "L'Aura suit vos mains avec la caméra avant pour que vous jouiez le thérémine et peigniez de la lumière dans les airs."
+        NSMicrophoneUsageDescription: "L'Aura n'enregistre que le son qu'elle génère; le micro n'est demandé que si une prise capte l'ambiance."
+        NSPhotoLibraryAddUsageDescription: "L'Aura enregistre vos prises — la vidéo de lumière et de son — dans votre photothèque."
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.jac.LAura
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+schemes:
+  LAura:
+    build:
+      targets:
+        LAura: all
+    run:
+      config: Debug
+    archive:
+      config: Release
